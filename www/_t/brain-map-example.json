@@ -1,0 +1,176 @@
+{
+ "updated": "example map",
+ "sample": true,
+ "about": "Example map for a made-up business. Every name and figure here is a sample.",
+ "cost": {
+  "actual": 40,
+  "from": "1 Dec",
+  "monthly": 40,
+  "fixed": 25,
+  "rate": 15,
+  "unit": "reports a week",
+  "activity": "Sample activity.",
+  "note": "Sample figures.",
+  "symbol": "$",
+  "subs": [
+   {
+    "n": "AI chat plan",
+    "v": 25
+   }
+  ],
+  "usage": [
+   {
+    "n": "Pay-per-use AI",
+    "v": 15
+   }
+  ]
+ },
+ "groups": [
+  {
+   "id": "exec",
+   "name": "Leadership",
+   "c": "--c-exec"
+  },
+  {
+   "id": "work",
+   "name": "Operations",
+   "c": "--c-work"
+  },
+  {
+   "id": "money",
+   "name": "Finance",
+   "c": "--c-money"
+  },
+  {
+   "id": "biz",
+   "name": "Sales",
+   "c": "--c-biz"
+  },
+  {
+   "id": "help",
+   "name": "AI agents",
+   "c": "--c-help"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "owner",
+   "g": "exec",
+   "k": "project",
+   "name": "Owner",
+   "note": "Signs off the weekly report."
+  },
+  {
+   "id": "ops",
+   "g": "work",
+   "k": "project",
+   "name": "Operations",
+   "note": "Keeps the supplier list."
+  },
+  {
+   "id": "fin",
+   "g": "money",
+   "k": "project",
+   "name": "Finance",
+   "note": "Prepares the weekly report."
+  },
+  {
+   "id": "sales",
+   "g": "biz",
+   "k": "project",
+   "name": "Sales",
+   "note": "Runs the price check."
+  },
+  {
+   "id": "data",
+   "g": "help",
+   "k": "tool",
+   "name": "Data centre",
+   "note": "Where the spreadsheets live."
+  },
+  {
+   "id": "rep",
+   "g": "help",
+   "k": "agent",
+   "name": "Reporting agent",
+   "note": "Drafts the weekly report."
+  },
+  {
+   "id": "sagent",
+   "g": "help",
+   "k": "agent",
+   "name": "Sales agent",
+   "note": "Answers price questions."
+  },
+  {
+   "id": "t1",
+   "g": "money",
+   "k": "task",
+   "name": "Weekly report",
+   "owner": "Finance"
+  },
+  {
+   "id": "t2",
+   "g": "biz",
+   "k": "task",
+   "name": "Price check",
+   "owner": "Sales"
+  }
+ ],
+ "links": [
+  [
+   "owner",
+   "ops"
+  ],
+  [
+   "owner",
+   "fin"
+  ],
+  [
+   "owner",
+   "sales"
+  ],
+  [
+   "fin",
+   "rep"
+  ],
+  [
+   "sales",
+   "sagent"
+  ],
+  [
+   "rep",
+   "data"
+  ],
+  [
+   "fin",
+   "t1"
+  ],
+  [
+   "sales",
+   "t2"
+  ]
+ ],
+ "batches": [
+  {
+   "name": "Monday reporting",
+   "tasks": [
+    "Weekly report",
+    "Supplier list update"
+   ],
+   "to": "Reporting agent",
+   "why": "Both read the same spreadsheets, so one run can do both.",
+   "steps": "Share the two spreadsheets with the agent, give it the report layout, and check its first two reports before you rely on them."
+  },
+  {
+   "name": "Price questions",
+   "tasks": [
+    "Price check",
+    "Customer price replies"
+   ],
+   "to": "Sales agent, with Sales signing off",
+   "why": "Same price list, many small repeat questions.",
+   "steps": "Give the agent the current price list, tell it which answers need Sales to approve, and review a sample each week."
+  }
+ ]
+}
