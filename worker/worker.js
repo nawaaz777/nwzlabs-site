@@ -110,11 +110,21 @@ export default {
       }
     }
     if (p === '/waitlist') return Response.redirect(new URL((tok ? '/' + tok : '') + '/brain', u).toString(), 303);
+    if (p.startsWith('/m/')) {
+      const t = p.slice(3);
+      const mh = { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'cache-control': 'private, max-age=300', 'x-content-type-options': 'nosniff' };
+      if (/^[a-z0-9]{12,48}$/.test(t)) {
+        const d = await env.SITE.get('maps/' + t + '.json');
+        const tpl = d === null ? null : await env.SITE.get(env.VER + '_t/brain-map.html');
+        if (d !== null && tpl !== null) return new Response(tpl.replace('{{MAPDATA}}', () => d.replace(/</g, '\\u003c')), { headers: mh });
+      }
+      return new Response('Not found', { status: 404, headers: mh });
+    }
     let n = p.replace(/^\/+/, '');
     n = ALIAS[n] ?? n;
     if (n && !n.includes('.')) n += '.html';
     const ext = (n.match(/\.([a-z0-9]+)$/) || [])[1] || '';
-    const ok = /^[a-zA-Z0-9_\-\/]+\.[a-z0-9]+$/.test(n) && !n.includes('..') && TYPES[ext];
+    const ok = /^[a-zA-Z0-9_\-\/]+\.[a-z0-9]+$/.test(n) && !n.includes('..') && !n.startsWith('_t/') && TYPES[ext];
     const h = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' };
     if (tok) h['x-robots-tag'] = 'noindex, nofollow';
     let status = 200, data = null;

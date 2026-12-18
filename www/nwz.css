@@ -375,3 +375,10 @@ html:not(.js) .scroll,html:not(.js) .watch,html:not(.js) .intro .btn,html:not(.j
 .prices p.charged:empty{display:none}
 @media (max-width:760px) and (orientation:portrait), (max-width:640px){.intro p.from{font-size:1rem;margin-top:10px}.fire .scroll{display:none}}
 .paper p.lead{font-size:1.15rem;line-height:1.5;margin:14px 0 18px}
+.whatyouget,.ultimate{margin-top:3rem;border-top:1px solid var(--line);padding-top:2rem;max-width:760px}
+.whatyouget h3,.ultimate h3{font-size:clamp(1.25rem,1.7vw,1.5rem);letter-spacing:-.034em;margin-bottom:.6em}
+.whatyouget ul{padding-left:1.2em;display:grid;gap:.55em}
+.whatyouget li,.whatyouget p,.ultimate p{color:var(--sub);line-height:1.5}
+.whatyouget p{margin-top:1em}
+.ultimate strong{display:block;font-size:clamp(2.2rem,4vw,3.4rem);letter-spacing:-.05em;margin:.15em 0 .3em}
+.ultimate .btn{margin-top:1.2rem;display:inline-flex}

@@ -1,4 +1,6 @@
 MANIFEST.txt
+_t/brain-map-example.json
+_t/brain-map.html
 assets/400Regular.woff
 assets/700Bold.woff
 assets/Inter-LICENSE.txt
