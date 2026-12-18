@@ -1,5 +1,6 @@
 <!doctype html><html><head>
-<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.batch{border-top:1px solid rgba(127,127,127,.25);padding:10px 0 4px}.batch h3{font-size:1rem;margin:0 0 4px}.batch p{margin:4px 0;line-height:1.5}
+</style></head><body>
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1363,6 +1364,7 @@ function renderPanel(){
     p.appendChild(goNew('Give me a status of my whole AI set-up: what ran, what failed and what needs a decision from me.','New chat about my set-up ›'));
     if(/^https:\/\/www\.icloud\.com\/shortcuts\//.test(CALLSC)){var sc=el('a','gochat','Add the one-hold call shortcut ›');sc.href=CALLSC;sc.target='_blank';sc.rel='noopener';sc.addEventListener('click',haptic);p.appendChild(sc);p.appendChild(el('div','kind','iPhone: this adds a shortcut that starts a voice call. Then choose it under Settings, Action Button.'))}
     if(D.about){p.appendChild(el('div','kind','About this organisation'));p.appendChild(el('p',null,D.about))}
+    if(Array.isArray(D.batches)&&D.batches.length){var S2=function(v,n){return String(v==null?'':v).slice(0,n)};p.appendChild(el('div','kind','Suggested batches'));D.batches.slice(0,12).forEach(function(b){if(!b||typeof b!=='object')return;var d=el('div','batch');d.appendChild(el('h3',null,S2(b.name||'Batch',80)));if(Array.isArray(b.tasks)&&b.tasks.length)d.appendChild(el('p',null,'Tasks: '+b.tasks.slice(0,20).map(function(t){return S2(t,80)}).join(', ')));if(b.to)d.appendChild(el('p',null,'Could go to: '+S2(b.to,160)));if(b.why)d.appendChild(el('p',null,'Why: '+S2(b.why,300)));if(b.steps)d.appendChild(el('p',null,'How to hand it over: '+S2(b.steps,500)));p.appendChild(d)});p.appendChild(el('p',null,'These are suggestions. You hand the work over yourself; Brain does not act on your tools.'))}
     if(live.extra.length){p.appendChild(el('div','kind',(D.sample?'Your scheduled tasks (':'New tasks not on the map yet (')+live.extra.length+')'));var ul=el('div');live.extra.forEach(function(t){ul.appendChild(el('p',null,t))});p.appendChild(ul)}
     syncTalk();return;
   }
