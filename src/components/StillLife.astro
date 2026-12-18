@@ -1,0 +1,92 @@
+---
+/**
+ * The hero is a desk, not a dashboard: one ledger and one WhatsApp exchange.
+ * All three figures stay visible. Choosing a question moves the ember rule.
+ */
+import CtaPair from "./CtaPair.astro";
+import { ledger, moments, sampleWeek } from "../data/house";
+
+const active = moments[0];
+---
+
+<section class="hero" id="fireroom" data-still>
+  <div class="hero-stage">
+    <div class="poster">
+    <article class="sheet" aria-label="Sample weekly figures, not a real client">
+      <p class="sheet-flag"><span class="seal" aria-hidden="true"></span>Sample · not a client</p>
+      <p class="sheet-brand">Fireroom</p>
+      <div class="double-rule" aria-hidden="true"></div>
+      <p class="sheet-week">{sampleWeek}</p>
+      <dl class="sheet-figures">
+        {
+          ledger.map((line) => (
+            <div
+              class:list={["sheet-line", { "is-on": active.lines.includes(line.id) }]}
+              data-line={line.id}
+            >
+              <dt>{line.label}</dt>
+              <dd>{line.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <footer class="sheet-foot">
+        <span>Anonymised sample</span>
+        <span>1 / 1</span>
+      </footer>
+    </article>
+
+    <div class="hero-copy">
+      <p class="hero-kicker">Fireroom</p>
+      <h1>Know how your business did this week, not a month later.</h1>
+      <CtaPair tone="dark" align="center" />
+    </div>
+    </div>
+
+    <article class="slip" aria-label="Sample WhatsApp Business exchange">
+      <p class="slip-flag"><span class="seal" aria-hidden="true"></span>Sample exchange</p>
+      <p class="sheet-brand">WhatsApp Business</p>
+      <div class="double-rule" aria-hidden="true"></div>
+      <p class="slip-when">Friday · 11 December</p>
+      <p class="slip-who">You</p>
+      <div class="slip-ask-slot">
+        {
+          moments.map((moment, index) => (
+            <p class="slip-ask" data-for={moment.id} hidden={index !== 0}>
+              {moment.ask}
+            </p>
+          ))
+        }
+      </div>
+      <p class="slip-who">Fireroom</p>
+      <div class="slip-reply-slot">
+        {
+          moments.map((moment, index) => (
+            <p class="slip-reply" data-for={moment.id} data-reply hidden={index !== 0}>
+              {moment.reply}
+            </p>
+          ))
+        }
+      </div>
+      <div class="slip-switch">
+        <p class="slip-switch-label" id="sample-questions">Sample questions</p>
+        <div role="group" aria-labelledby="sample-questions">
+          {
+            moments.map((moment, index) => (
+              <button
+                type="button"
+                class="moment"
+                data-moment={moment.id}
+                data-lines={moment.lines.join(",")}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {moment.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import StillLife from "../components/StillLife.astro";
+import TrustStrip from "../components/TrustStrip.astro";
+import Week from "../components/Week.astro";
+import Figures from "../components/Figures.astro";
+import House from "../components/House.astro";
+import Questions from "../components/Questions.astro";
+import { address, email, phoneDisplay } from "../data/house";
+
+const description =
+  "Know how your business did this week, not a month later. A records assistant on your own WhatsApp Business number, with one page of business figures each week.";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "NWZ Labs",
+  url: "https://nwzlabs.com",
+  email,
+  telephone: phoneDisplay,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${address.street}, ${address.suburb}`,
+    addressLocality: address.city,
+    addressRegion: "Gauteng",
+    addressCountry: "ZA",
+  },
+  areaServed: "ZA",
+  brand: { "@type": "Brand", name: "Fireroom" },
+  parentOrganization: { "@type": "Organization", name: "NWZ Group" },
+  makesOffer: [
+    {
+      "@type": "Offer",
+      name: "Fireroom set-up",
+      price: "10000",
+      priceCurrency: "ZAR",
+      description: "Once-off set-up, charged in rand. About US$565 is a guide only. No VAT is added.",
+    },
+    {
+      "@type": "Offer",
+      name: "Fireroom monthly care",
+      price: "3700",
+      priceCurrency: "ZAR",
+      description: "Per month after set-up, charged in rand. About US$210 is a guide only. No VAT is added.",
+    },
+  ],
+};
+---
+
+<Base
+  title="Fireroom — weekly figures on WhatsApp"
+  description={description}
+  overlay
+>
+  <StillLife />
+  <TrustStrip />
+  <Week />
+  <Figures />
+  <House />
+  <Questions />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</Base>

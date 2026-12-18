@@ -1,0 +1,33 @@
+---
+const items = [
+  {
+    label: "Your number",
+    text: "Fireroom runs on your own WhatsApp Business number.",
+  },
+  {
+    label: "Your sheets",
+    text: "It reads the spreadsheets you already keep.",
+  },
+  {
+    label: "Your accounts",
+    text: "Records stay there. We never ask for or keep passwords.",
+  },
+  {
+    label: "Pretoria",
+    text: "Built by NWZ Labs, the workshop of NWZ Group.",
+  },
+];
+---
+
+<section class="strip" aria-label="How Fireroom is kept">
+  <div class="strip-grid">
+    {
+      items.map((item) => (
+        <div class="strip-item">
+          <p class="strip-label">{item.label}</p>
+          <p class="strip-text">{item.text}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

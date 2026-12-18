@@ -1,0 +1,70 @@
+---
+import { callUrl, nav, sampleUrl } from "../data/house";
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+---
+
+<header class:list={["site-header", overlay ? "is-overlay" : "is-settled"]} data-header>
+  <div class="header-bar">
+    <div class="header-start">
+      <button
+        class="menu-toggle"
+        type="button"
+        data-menu-open
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        Menu
+      </button>
+      <a class="header-contact" href="/contact/">Contact</a>
+    </div>
+    <a class="mark" href="/" aria-label="NWZ Labs, Pretoria">
+      <span class="mark-name">NWZ Labs</span>
+      <span class="mark-seal" aria-hidden="true"></span>
+      <span class="mark-place">Pretoria</span>
+    </a>
+    <a class="header-sample" href={sampleUrl}>The sample</a>
+  </div>
+  <nav class="header-nav" aria-label="Sections">
+    {
+      nav.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))
+    }
+  </nav>
+  <div
+    class="nav-overlay"
+    id="site-menu"
+    data-menu
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <div class="nav-overlay-bar">
+      <button class="nav-overlay-close" type="button" data-menu-close>Close</button>
+      <a class="mark" href="/" aria-label="NWZ Labs, Pretoria">
+        <span class="mark-name">NWZ Labs</span>
+        <span class="mark-seal" aria-hidden="true"></span>
+        <span class="mark-place">Pretoria</span>
+      </a>
+      <a class="header-sample nav-overlay-sample" href={sampleUrl}>The sample</a>
+    </div>
+    <nav class="nav-list" aria-label="Sections">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+    <div class="nav-tools">
+      <a href={sampleUrl}>The sample report</a>
+      <a href={callUrl}>A 15-minute call</a>
+      <a href="/contact/">Contact</a>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,83 @@
+---
+import {
+  address,
+  callUrl,
+  email,
+  papers,
+  phoneDisplay,
+  phoneTel,
+  sampleUrl,
+  samePath,
+  whatsappUrl,
+} from "../data/house";
+
+const path = Astro.url.pathname;
+---
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <h2>The house</h2>
+      <address class="footer-address">
+        NWZ Labs<br />
+        NWZ Group<br />
+        {address.street}<br />
+        {address.suburb}, {address.city}<br />
+        {address.country}
+      </address>
+      <ul>
+        <li><a href="/#workshop">Brain map</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Write</h2>
+      <ul>
+        <li><a href={whatsappUrl}>WhatsApp</a></li>
+        <li><a href={`tel:${phoneTel}`}>{phoneDisplay}</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+        <li><a href={sampleUrl}>The sample report</a></li>
+        <li><a href={callUrl}>A 15-minute call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Fireroom</h2>
+      <ul>
+        <li><a href="/#the-week">The week</a></li>
+        <li><a href="/#figures">Figures</a></li>
+        <li><a href="/#the-house">The house</a></li>
+        <li><a href="/#questions">Questions</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Papers</h2>
+      <ul>
+        {
+          papers.map((item) => (
+            <li>
+              <a href={item.href} aria-current={samePath(path, item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="footer-end">
+    <span>Pretoria · South Africa</span>
+    <span>
+      <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>
+      {" · "}
+      <a href={`mailto:${email}`}>{email}</a>
+    </span>
+    <span>© 2026 NWZ Group</span>
+  </div>
+  <p class="footer-fine">
+    NWZ Labs and Fireroom are trading names of NWZ Group, Pretoria. {address.street}, {address.suburb}.
+    Charged in South African rand through Paystack. NWZ Group is not registered for VAT, so no VAT is added.
+  </p>
+  <a class="footer-mark" href="/" aria-label="NWZ Labs, Pretoria">
+    <span class="footer-mark-name">NWZ</span>
+    <span class="footer-mark-sub">Labs · Pretoria</span>
+  </a>
+</footer>

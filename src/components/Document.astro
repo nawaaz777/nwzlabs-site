@@ -1,0 +1,23 @@
+---
+import PaperLinks from "./PaperLinks.astro";
+import { updated } from "../data/house";
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lede: string;
+}
+
+const { eyebrow = "NWZ Group", title, lede } = Astro.props;
+---
+
+<article class="doc">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{title}</h1>
+  <p class="doc-updated">Last updated {updated}</p>
+  <p class="lede">{lede}</p>
+  <div class="doc-body">
+    <slot />
+  </div>
+  <PaperLinks />
+</article>

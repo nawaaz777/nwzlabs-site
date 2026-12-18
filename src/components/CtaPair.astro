@@ -1,0 +1,38 @@
+---
+import { callUrl, sampleUrl } from "../data/house";
+
+interface Props {
+  tone?: "dark" | "light";
+  align?: "center" | "start";
+}
+
+const { tone = "light", align = "start" } = Astro.props;
+---
+
+<div class:list={["cta-pair", tone === "dark" && "on-dark", align === "center" && "is-center"]}>
+  {
+    tone === "dark" ? (
+      <>
+        <a class="text-cta" href={sampleUrl}>
+          Receive the sample report
+          <span class="visually-hidden"> on WhatsApp</span>
+        </a>
+        <p class="hero-alt">
+          on WhatsApp, or <a href={callUrl}>book a free 15-minute call</a>
+        </p>
+      </>
+    ) : (
+      <>
+        <p class="cta-channel">On WhatsApp</p>
+        <div class="cta-row">
+          <a class="text-cta" href={sampleUrl}>
+            Receive the sample report
+          </a>
+          <a class="text-cta is-quiet" href={callUrl}>
+            Book a free 15-minute call
+          </a>
+        </div>
+      </>
+    )
+  }
+</div>

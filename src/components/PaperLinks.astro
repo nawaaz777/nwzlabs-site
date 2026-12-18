@@ -1,0 +1,15 @@
+---
+import { papers, samePath } from "../data/house";
+
+const path = Astro.url.pathname;
+---
+
+<nav class="paper-links" aria-label="Papers">
+  {
+    papers.map((item) => (
+      <a href={item.href} aria-current={samePath(path, item.href) ? "page" : undefined}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>

@@ -1,0 +1,109 @@
+---
+import { email, phoneDisplay, phoneTel, whatsappUrl } from "../data/house";
+
+const items = [
+  {
+    q: "What do I need for Fireroom?",
+    id: "need",
+  },
+  {
+    q: "Where do my records stay?",
+    id: "records",
+  },
+  {
+    q: "When does work start?",
+    id: "start",
+  },
+  {
+    q: "Who is it for?",
+    id: "who",
+  },
+  {
+    q: "What is not included in the price?",
+    id: "extra",
+  },
+  {
+    q: "What if I cancel?",
+    id: "cancel",
+  },
+  {
+    q: "How can I contact NWZ Labs?",
+    id: "reach",
+  },
+];
+---
+
+<section class="band questions" id="questions">
+  <div class="band-inner">
+    <p class="eyebrow">Questions</p>
+    <h2 class="display">Before you write.</h2>
+    <div class="faq">
+      {
+        items.map((item) => (
+          <div class="faq-item">
+            <h3 class="faq-heading">
+              <button
+                class="faq-button"
+                type="button"
+                data-faq-button
+                aria-expanded="false"
+                aria-controls={`faq-${item.id}`}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-mark" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-panel" id={`faq-${item.id}`} hidden>
+              {item.id === "need" && (
+                <p>
+                  Your own WhatsApp Business number, the spreadsheets you already keep, and an AI account in your name.
+                  If you do not yet have the AI account, we open it with you on the first call. Allow about 30 minutes a week for the first two weeks.
+                </p>
+              )}
+              {item.id === "records" && (
+                <p>
+                  In your own accounts. Your spreadsheets, your WhatsApp Business account and your AI account stay in your name.
+                  We work in them only as a named user you add, and you can remove that access on any day.
+                  NWZ Labs never asks for or keeps passwords, and we do not copy your records into our own systems.
+                </p>
+              )}
+              {item.id === "start" && (
+                <p>
+                  Work starts within 3 business days of payment. Set-up takes 14 days from the first call, provided you give us the access and records we ask for.
+                  If we cannot start within 3 business days, you may cancel for a full refund.
+                </p>
+              )}
+              {item.id === "who" && (
+                <p>
+                  Owner-operators in South Africa who already run the week on WhatsApp and spreadsheets: trades and contractors, private clinics and practices, wholesalers and distributors.
+                  Fireroom reports what your own records say. It is not accounting, audit, tax or legal advice, and it does not replace your accountant, Xero or Sage.
+                </p>
+              )}
+              {item.id === "extra" && (
+                <p>
+                  Message charges from WhatsApp, and usage on your AI account. You pay those providers directly.
+                  The price is the once-off set-up and, if you want it, monthly care. No VAT is added.
+                </p>
+              )}
+              {item.id === "cancel" && (
+                <p>
+                  If you are buying as a consumer, you may cancel within 7 days of paying, for any reason, for a full refund.
+                  Cancel before work starts and the set-up of R10,000 is refunded in full. Monthly care has no minimum term.
+                  Stop it any time. It runs to the end of the month you have paid for, and no further charge is made.
+                  The full rules are on the <a href="/refunds/">refunds</a> page.
+                </p>
+              )}
+              {item.id === "reach" && (
+                <p>
+                  WhatsApp <a href={whatsappUrl}>{phoneDisplay}</a>, or email <a href={`mailto:${email}`}>{email}</a>.
+                  You can also call <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>.
+                  Ask for the anonymised one-page sample, or for a free 15-minute call.
+                </p>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Document from "../components/Document.astro";
+import CtaPair from "../components/CtaPair.astro";
+import { address, email, phoneDisplay, phoneTel, whatsappUrl } from "../data/house";
+---
+
+<Base
+  title="Contact"
+  description="Write to NWZ Labs on WhatsApp or by email. Ask for the Fireroom sample report, or book a free 15-minute call."
+>
+  <Document
+    title="Write to us."
+    lede="The fastest way to reach us is WhatsApp."
+  >
+    <p>
+      Tell us a little about your business. We can send the anonymised one-page sample, or book a free <span class="nowrap">15-minute</span> call.
+    </p>
+    <dl class="facts contact-list">
+      <div class="fact">
+        <dt>WhatsApp</dt>
+        <dd><a href={whatsappUrl}>{phoneDisplay}</a></dd>
+      </div>
+      <div class="fact">
+        <dt>Phone</dt>
+        <dd><a href={`tel:${phoneTel}`}>{phoneDisplay}</a></dd>
+      </div>
+      <div class="fact">
+        <dt>Email</dt>
+        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div class="fact">
+        <dt>Studio</dt>
+        <dd>
+          NWZ Group, trading as NWZ Labs and Fireroom<br />
+          {address.street}<br />
+          {address.suburb}, {address.city}<br />
+          {address.country}
+        </dd>
+      </div>
+    </dl>
+    <CtaPair />
+    <p>
+      The full legal and registration details are on the <a href="/business/">business details</a> page.
+    </p>
+  </Document>
+</Base>

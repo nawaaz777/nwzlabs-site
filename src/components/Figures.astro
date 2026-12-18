@@ -1,0 +1,42 @@
+---
+import CtaPair from "./CtaPair.astro";
+import { monthly, setup } from "../data/house";
+---
+
+<section class="band figures" id="figures">
+  <div class="band-inner">
+    <p class="eyebrow">The figures</p>
+    <h2 class="display">Plain prices, in rand.</h2>
+    <div class="tariff">
+      <article>
+        <h3>Set-up</h3>
+        <p class="sum">{setup.zar}</p>
+        <p class="when">Once-off</p>
+        <p class="guide">About {setup.usd}, a guide</p>
+      </article>
+      <article>
+        <h3>Monthly care</h3>
+        <p class="sum">{monthly.zar}</p>
+        <p class="when">Per month, after set-up</p>
+        <p class="guide">About {monthly.usd}, a guide</p>
+      </article>
+    </div>
+    <div class="tariff-notes">
+      <p>
+        You are charged in South African rand through Paystack: {setup.zar} once-off for set-up, then {monthly.zar} a month.
+        About {setup.usd} and about {monthly.usd} are guides only. NWZ Group is not registered for VAT, so no VAT is added.
+      </p>
+      <p>
+        Not included: message charges from WhatsApp, and usage on your AI account. You pay those providers directly.
+      </p>
+      <p>
+        Work starts within 3 business days of payment. Set-up takes 14 days from the first call.
+      </p>
+      <p>
+        Consumers may cancel within 7 days of paying for a full refund.
+        <a href="/refunds/">Read the refunds</a>.
+      </p>
+    </div>
+    <CtaPair />
+  </div>
+</section>

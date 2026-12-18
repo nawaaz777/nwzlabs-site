@@ -1,0 +1,46 @@
+---
+import { address } from "../data/house";
+
+const facts = [
+  { term: "Place", detail: `${address.city}, ${address.country}. ${address.street}, ${address.suburb}.` },
+  { term: "Number", detail: "Your own WhatsApp Business number." },
+  { term: "Sheets", detail: "The spreadsheets you already keep." },
+  { term: "Records", detail: "They stay in your own accounts." },
+  { term: "Passwords", detail: "We never ask for or keep them." },
+  { term: "Access", detail: "A named user you add, and can remove any day." },
+  { term: "Start", detail: "Work starts within 3 business days of payment." },
+  { term: "Set-up", detail: "14 days from the first call." },
+];
+---
+
+<section class="band" id="the-house">
+  <div class="band-inner house-grid">
+    <div class="house-lead">
+      <p class="eyebrow">The house</p>
+      <h2 class="display">Built in Pretoria, for the owner who is still in the business.</h2>
+      <p class="prose">
+        NWZ Labs is the workshop of NWZ Group. Fireroom is built here for South African owner-operators:
+        trades and contractors, private clinics and practices, wholesalers and distributors.
+      </p>
+      <p class="prose">
+        One business at a time. Your records stay in your own accounts, and NWZ Labs never asks for or keeps passwords.
+      </p>
+    </div>
+    <dl class="facts">
+      {
+        facts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.term}</dt>
+            <dd>{fact.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <aside class="workshop" id="workshop">
+    <p class="eyebrow">From the house</p>
+    <h2>Brain map</h2>
+    <p class="soon">Coming soon</p>
+    <p class="note">Also in the workshop. A second instrument, still on the bench.</p>
+  </aside>
+</section>

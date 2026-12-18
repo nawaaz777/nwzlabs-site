@@ -1,0 +1,80 @@
+---
+/**
+ * Privacy notice. The commercial promises match the notice of 17 December 2026.
+ * The host, type, and currency sentences describe this site: self-hosted type,
+ * no cookies or analytics, and fixed dollar guides rather than a live rate.
+ */
+import Base from "../layouts/Base.astro";
+import Document from "../components/Document.astro";
+import { address, email, phoneDisplay } from "../data/house";
+---
+
+<Base
+  title="Privacy notice"
+  description="NWZ Group keeps only what it needs to do the work and invoice you. This website sets no cookies and runs no analytics."
+>
+  <Document
+    title="Privacy notice"
+    lede="In short: we keep only what we need to do the work and invoice you, we never see your card number, and this website sets no cookies and runs no analytics."
+  >
+    <h2>1. Who is responsible</h2>
+    <p>
+      NWZ Group, trading as NWZ Labs and Fireroom, is the responsible party under the Protection of Personal Information Act (POPIA). Address: {address.street}, {address.suburb}, {address.city}, {address.country}. Email: {email}. Phone: {phoneDisplay}. Our information officer is the owner, reachable at the same email address.
+    </p>
+
+    <h2>2. What we collect, and why</h2>
+    <ul>
+      <li>When you contact us or buy: your name, business name, email address and phone number, and what you tell us about your business on calls and in messages. We use them to reply to you, do the work you asked for, invoice you and keep the records the law requires.</li>
+      <li>When you pay: Paystack collects your payment details. We receive confirmation that you paid, never your full card number.</li>
+      <li>When you visit this website: the host that delivers the page receives your IP address so it can send you the page and protect the site. We do not store your IP address. This site sets no cookies and runs no analytics, advertising trackers or forms.</li>
+      <li>Type: the typefaces are served with this website. Loading a page does not send your address to a separate font service.</li>
+      <li>Prices in US dollars on this site are a fixed guide, about US$565 for set-up and about US$210 a month. The site does not look up a live exchange rate, and nothing about you is sent to a rates service.</li>
+      <li>If you message us on WhatsApp or by email, that message is also processed by WhatsApp or your email provider, under their own terms.</li>
+    </ul>
+    <p>
+      Giving us your details is voluntary, but we cannot reply to you or do the work without your contact details.
+    </p>
+
+    <h2>3. Your business records</h2>
+    <p>
+      Your business records stay in your own accounts: your spreadsheets, your WhatsApp Business account and your own AI account. When we set up and run Fireroom for you, we open them only as a named user you have added, only to do the work you asked for, and we do not copy them into our own systems or use them for anything else. For that work we act as your operator under POPIA, under a written agreement with you. You can remove our access on any day.
+    </p>
+
+    <h2>4. Who else sees your information</h2>
+    <ul>
+      <li>Paystack, to take payment.</li>
+      <li>Meta (WhatsApp) and your chosen AI provider process your messages and business records under the accounts you hold with them, under their own terms.</li>
+      <li>The host that delivers this website, as described in section 2, when you visit.</li>
+      <li>No one else, unless the law requires it. We do not sell your information or use it for advertising.</li>
+    </ul>
+
+    <h2>5. Information sent outside South Africa</h2>
+    <p>
+      Paystack, Meta, your AI provider, and the host that delivers this website may process information outside South Africa. We use them only under their own terms, which include data protection commitments, as section 72 of POPIA requires.
+    </p>
+
+    <h2>6. How long we keep it</h2>
+    <p>
+      We keep client details for as long as you are a client and then for 5 years for tax and accounting records, unless the law requires otherwise, and then delete them. When a Fireroom service ends, we return or delete anything of yours we hold within 30 days, as you choose.
+    </p>
+
+    <h2>7. How we protect it</h2>
+    <p>
+      We keep only what we need, we never ask for or keep your passwords, and we sign in to accounts with our own logins and two-step sign-in. If we believe your information has been accessed by someone who should not have it, we tell you as soon as we can and tell the Information Regulator where the law requires it.
+    </p>
+
+    <h2>8. Your rights</h2>
+    <p>
+      You may ask what we hold about you, ask us to correct or delete it, and object to how we use it. Email <a href={`mailto:${email}`}>{email}</a>. If you are not happy with our answer, you may complain to the Information Regulator of South Africa.
+    </p>
+
+    <h2>9. Marketing</h2>
+    <p>
+      We do not send marketing messages unless you have asked for them. Every message we send tells you how to stop them.
+    </p>
+
+    <p>
+      <a href="/contact/">All contact details</a>
+    </p>
+  </Document>
+</Base>

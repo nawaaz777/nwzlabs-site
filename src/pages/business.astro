@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import Document from "../components/Document.astro";
+import { address, email, phoneDisplay, phoneTel, whatsappUrl } from "../data/house";
+---
+
+<Base
+  title="Business details"
+  description="The details section 43 of the Electronic Communications and Transactions Act asks NWZ Group to show. Pretoria, South Africa."
+>
+  <Document
+    title="Business details"
+    lede="The details the Electronic Communications and Transactions Act, section 43, asks every online seller in South Africa to show."
+  >
+    <dl class="facts">
+      <div class="fact">
+        <dt>Business</dt>
+        <dd>NWZ Labs is the brand of NWZ Group, the trading name of Muhammed Nawaaz Mahomed. Fireroom is a service of NWZ Labs.</dd>
+      </div>
+      <div class="fact">
+        <dt>Legal status</dt>
+        <dd class="doc-note">To fill in: sole proprietor, or company type if NWZ Group is registered at CIPC.</dd>
+      </div>
+      <div class="fact">
+        <dt>Registration</dt>
+        <dd class="doc-note">To fill in: none as a sole proprietor, or the CIPC number.</dd>
+      </div>
+      <div class="fact">
+        <dt>VAT</dt>
+        <dd>Not registered for VAT. No VAT is charged.</dd>
+      </div>
+      <div class="fact">
+        <dt>Address</dt>
+        <dd>
+          Physical address and address for service of legal documents:<br />
+          {address.street}, {address.suburb}, {address.city}, {address.country}.
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>Phone</dt>
+        <dd>
+          <a href={whatsappUrl}>WhatsApp {phoneDisplay}</a><br />
+          <a href={`tel:${phoneTel}`}>{phoneDisplay}</a>
+        </dd>
+      </div>
+      <div class="fact">
+        <dt>Email</dt>
+        <dd><a href={`mailto:${email}`}>{email}</a></dd>
+      </div>
+      <div class="fact">
+        <dt>Website</dt>
+        <dd><a href="https://nwzlabs.com">https://nwzlabs.com</a></dd>
+      </div>
+      <div class="fact">
+        <dt>Bodies</dt>
+        <dd class="doc-note">To fill in: leave out, or name memberships of professional or industry bodies.</dd>
+      </div>
+      <div class="fact">
+        <dt>Conduct</dt>
+        <dd class="doc-note">To fill in: none, or the code of conduct followed.</dd>
+      </div>
+      <div class="fact">
+        <dt>Disputes</dt>
+        <dd class="doc-note">To fill in: none. Disputes come to us first by email or WhatsApp.</dd>
+      </div>
+    </dl>
+
+    <h2>What we sell</h2>
+    <p>
+      Fireroom, a service delivered remotely: we set up a records assistant on your own WhatsApp Business number and a weekly page of your figures, working from your own spreadsheets and your own AI account, then optional monthly care. Nothing is shipped.
+    </p>
+
+    <h2>Price, payment and delivery</h2>
+    <p>
+      Set-up R10,000, paid once. Monthly care R3,700 a month, after set-up, with no minimum term. These are full prices, and no VAT is charged. Prices are in South African rand and you are charged in rand. If our website shows a price in US dollars, that figure is only a guide (about US$565 for set-up and about US$210 a month). Your bank converts the rand amount at its own rate.
+    </p>
+    <p>
+      You pay by card through Paystack. We never see or store your card number. Work starts within 3 business days of payment and set-up takes about 14 days from the first call. The full rules are in our <a href="/terms/">terms of service</a> and <a href="/refunds/">refunds and cancellations</a> policy.
+    </p>
+
+    <h2>Security</h2>
+    <p>
+      Your business records stay in your own accounts. We work in them as a named user that you add and can remove on any day. We never ask for or keep your passwords. Card payments are handled by Paystack.
+    </p>
+
+    <h2>Independence</h2>
+    <p>
+      NWZ Labs and Fireroom are independent. They are not made, approved or supported by Anthropic or Meta. Claude is a trademark of Anthropic. WhatsApp is a trademark of Meta.
+    </p>
+  </Document>
+</Base>

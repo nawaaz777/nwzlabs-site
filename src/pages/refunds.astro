@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Document from "../components/Document.astro";
+import { email, phoneDisplay, whatsappUrl } from "../data/house";
+---
+
+<Base
+  title="Refunds and cancellations"
+  description="Cancel Fireroom within 7 days of paying for a full refund. Cancel before work starts for a full refund. Stop monthly care at any time."
+>
+  <Document
+    title="Refunds and cancellations"
+    lede="In short: cancel within 7 days of paying for a full refund. Cancel before work starts for a full refund. Stop monthly care any time, with no further charge."
+  >
+    <h2>Seven-day cooling-off</h2>
+    <p>
+      If you are buying as a consumer, you may cancel within 7 days of paying, for any reason and with no penalty, by WhatsApp or email. We refund you in full within 30 days, as section 44 of the Electronic Communications and Transactions Act provides. If you ask us to start work inside those 7 days, the cooling-off right does not cover work already done, and the rules below apply.
+    </p>
+
+    <h2>Set-up fee</h2>
+    <ul>
+      <li>Cancel before work starts: full refund of R10,000.</li>
+      <li>Cancel after work starts: we refund the share of the set-up not yet done, worked out by set-up day, and tell you how we worked it out.</li>
+      <li>If we cannot start within 3 business days of payment, you may cancel for a full refund.</li>
+    </ul>
+
+    <h2>Monthly care</h2>
+    <p>
+      Monthly care is billed monthly in advance, with no minimum term. Cancel at any time by WhatsApp or email. Care runs to the end of the month you have paid for, and no further charge is made. Months already started are not refunded.
+    </p>
+
+    <h2>How refunds are paid</h2>
+    <p>
+      Refunds are paid in South African rand back to the card you paid with, through Paystack, within 10 business days of our agreeing the refund. Your bank may take a few more days to show it. If your card is in another currency, your bank converts the amount at its own rate.
+    </p>
+
+    <h2>How to ask</h2>
+    <p>
+      Send a WhatsApp message to {phoneDisplay} or email {email} with your business name and the date you paid. We reply within 2 business days.
+    </p>
+    <p>
+      <a href={whatsappUrl}>WhatsApp {phoneDisplay}</a><br />
+      <a href={`mailto:${email}`}>{email}</a><br />
+      <a href="/contact/">All contact details</a>
+    </p>
+  </Document>
+</Base>

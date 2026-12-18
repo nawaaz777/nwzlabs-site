@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import Document from "../components/Document.astro";
+import { email, phoneDisplay, whatsappUrl } from "../data/house";
+---
+
+<Base
+  title="Terms of service"
+  description="Terms for Fireroom, a service of NWZ Labs. Set-up is R10,000 once. Monthly care is R3,700. Charged in rand. No VAT is added."
+>
+  <Document
+    title="Terms of service"
+    lede="In short: you pay R10,000 once for set-up and R3,700 a month for optional care, charged in South African rand. You can cancel within 7 days of paying for a full refund, and stop monthly care at any time."
+  >
+    <h2>1. Who we are</h2>
+    <p>
+      NWZ Labs and Fireroom are trading names of NWZ Group, in Pretoria, South Africa. In these terms, “we” and “us” mean NWZ Group, and “you” means the business buying the service. Our full legal and contact details are on the <a href="/business/">business details</a> page.
+    </p>
+
+    <h2>2. What you are buying</h2>
+    <p>
+      Fireroom is a service delivered remotely. We set up a records assistant on your own WhatsApp Business number, working from your own spreadsheets and your own AI account, plus a weekly page of your figures and written controls. After set-up you may take optional monthly care. Nothing physical is shipped.
+    </p>
+    <p>
+      Fireroom reports what your own records say. It is not accounting, audit, tax or legal advice, and it does not replace your accountant or tax practitioner. Check important figures against your records before you rely on them.
+    </p>
+
+    <h2>3. Prices and payment</h2>
+    <ul>
+      <li>Set-up: R10,000, paid once before work starts.</li>
+      <li>Monthly care: R3,700 a month, billed monthly in advance. There is no minimum term.</li>
+    </ul>
+    <p>
+      These are full prices. NWZ Group is not registered for VAT, so no VAT is charged. Prices are in South African rand and you are charged in rand. If our website shows a price in US dollars, that figure is only a guide (about US$565 for set-up and about US$210 a month). Your bank converts the rand amount at its own rate.
+    </p>
+    <p>
+      Payment is by card through a secure link from Paystack, our payment provider. We never see or store your card number. WhatsApp’s own message charges and the usage on your AI account are not included. You pay those providers directly.
+    </p>
+
+    <h2>4. Your record of the sale</h2>
+    <p>
+      Paystack emails you a receipt when you pay. We then email you an invoice and a copy of these terms. You can also save or print this page.
+    </p>
+
+    <h2>5. Delivery</h2>
+    <p>
+      We start within 3 business days of payment. Set-up takes about 14 days from the first call, provided you give us the access and records we ask for. If we cannot start within 3 business days, we will tell you and you may cancel for a full refund.
+    </p>
+
+    <h2>6. What we need from you</h2>
+    <ul>
+      <li>A WhatsApp Business number in your company’s name.</li>
+      <li>Your records in a spreadsheet, however rough.</li>
+      <li>An AI account in your name, which we help you open on the first call.</li>
+      <li>About 30 minutes a week during the first two weeks.</li>
+    </ul>
+
+    <h2>7. Cooling-off, cancellations and refunds</h2>
+    <p>
+      If you are buying as a consumer, you may cancel within 7 days of paying, for any reason and without penalty, as section 44 of the Electronic Communications and Transactions Act provides. Our full rules on cancellations and refunds are on the <a href="/refunds/">refunds and cancellations</a> page and form part of these terms.
+    </p>
+
+    <h2>8. Your information and security</h2>
+    <p>
+      Your business records stay in accounts in your name. We work in them as a named user that you add and can remove on any day, only to do the work you asked for. We never ask for or keep your passwords. How we handle personal information is set out in our <a href="/privacy/">privacy notice</a>.
+    </p>
+
+    <h2>9. Our responsibility</h2>
+    <p>
+      We do the work with reasonable care and skill. We are not responsible for losses caused by errors in the records you give us, by outages at WhatsApp, your AI provider or other third parties, or by decisions made without checking figures against your records. Nothing in these terms limits rights you have under the Consumer Protection Act where it applies.
+    </p>
+
+    <h2>10. Changes and disputes</h2>
+    <p>
+      We may update these terms. The version on this page on the day you pay applies to that payment. South African law governs these terms. If something goes wrong, contact us first by email or WhatsApp and we will try to put it right.
+    </p>
+
+    <h2>11. Full client agreement</h2>
+    <p class="doc-note">To fill in: link to the Fireroom client agreement once it is final.</p>
+
+    <p>
+      <a href={whatsappUrl}>WhatsApp {phoneDisplay}</a><br />
+      <a href={`mailto:${email}`}>{email}</a><br />
+      <a href="/contact/">All contact details</a>
+    </p>
+  </Document>
+</Base>

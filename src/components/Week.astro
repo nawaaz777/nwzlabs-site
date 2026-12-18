@@ -1,0 +1,81 @@
+---
+const audiences = [
+  {
+    title: "Trades & contractors",
+    text: "Jobs, quotes and payments already move on WhatsApp. Fireroom puts the cash for the week on one page.",
+  },
+  {
+    title: "Private clinics & practices",
+    text: "The week is patients, payments and supplies. One page gathers them before the month closes.",
+  },
+  {
+    title: "Wholesalers & distributors",
+    text: "Cash in and cash out swing by the day. The page arrives while the week can still be steered.",
+  },
+];
+
+const movements = [
+  {
+    index: "I",
+    title: "A conversation",
+    text: "Fifteen minutes on WhatsApp, with the spreadsheet you already use.",
+  },
+  {
+    index: "II",
+    title: "On your number",
+    text: "Fireroom is set up on your own WhatsApp Business number, and on an AI account in your name.",
+  },
+  {
+    index: "III",
+    title: "The weekly page",
+    text: "Sales, cash in, cash out. Ask how the week went, and the reply comes from those sheets.",
+  },
+];
+---
+
+<section class="band" id="the-week">
+  <div class="band-inner manifesto">
+    <p class="eyebrow">The week</p>
+    <h2 class="display">A records assistant, on the number you already answer.</h2>
+    <p class="prose">
+      A records assistant on your own WhatsApp Business number, with one page of business figures each week.
+    </p>
+    <p class="prose">
+      Sales, cash in, cash out, drawn from the spreadsheets you already keep.
+    </p>
+  </div>
+  <div class="band-inner">
+    <p class="eyebrow audiences-label">For South African owner-operators</p>
+    <div class="audiences">
+      {
+        audiences.map((item) => (
+          <article class="audience">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="band timing" aria-labelledby="timing-title">
+  <div class="band-inner">
+    <p class="eyebrow">From the first call</p>
+    <h2 class="display" id="timing-title">
+      <span>Work starts within 3 business days.</span>
+      <span>Set-up takes 14 days from the first call.</span>
+    </h2>
+    <ol class="movements">
+      {
+        movements.map((item) => (
+          <li class="movement">
+            <span class="idx">{item.index}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
