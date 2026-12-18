@@ -414,3 +414,8 @@ html:not(.js) .scroll,html:not(.js) .watch,html:not(.js) .intro .btn,html:not(.j
 
 body{word-spacing:normal}
 body p,body li,body dd,body td{text-align:left}
+.brain .ultsec .ultlead,.brain .ultsec .prices p,.brain .ultsec .priceact p{color:#596270}
+.brain .ultsec,.brain .ultsec h2,.brain .ultsec h3,.brain .ultsec td{color:var(--ink)}
+.brain .ultsec tbody th{color:#596270}
+.brain .pricing .whatyouget li,.brain .pricing .whatyouget p{color:#596270}
+.brain .pricing .whatyouget h3{color:var(--ink)}
