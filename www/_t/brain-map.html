@@ -874,23 +874,12 @@ function orgTree(pure){
     return T({key:n.id,n:n,name:n.name,sub:(n.k==='agent'||n.k==='task')?(n.off?'Switched off':(n.last||n.when||'')):(KIND[n.k]||''),g:n.g,flag:!!n.flag,off:!!n.off,fail:/^Failed/.test(n.last||''),tap:function(){select(n)}})};
   var fl=N.filter(function(n){return n.flag}).length;
   var root=T({key:'root',name:OWNER,sub:ROLE+(fl?' \u00b7 '+fl+' need you':''),root:true,flag:fl>0,tap:function(){select(null);sheet.classList.add('open')}});
-  audit.forEach(function(n){root.kids.push(node(n,'Reports only to you',null))});
-  if(ceo){var c=node(ceo,'Reports to you',dash(ceo));c.isCeo=true;root.kids.push(c);
-    execs.forEach(function(n){c.kids.push(node(n,'Reports to the CEO',dash(n)))});
-    if(mgr){var m=node(mgr,'Reports to the CEO',dash(mgr));m.stack=true;helpers.forEach(function(h){m.kids.push(node(h,'Managed and rated by the Manager',null))});c.kids.push(m)}
-    else if(helpers.length){var hh=T({key:'helpers',name:'Helpers',sub:helpers.length+' helpers',g:'help',stack:true,tap:function(){select(gById.help.node)}});helpers.forEach(function(h){hh.kids.push(node(h,'Helpers',null))});c.kids.push(hh)}
-    if(team.length){var tj=T({key:'team',name:'Team meetings and checks',sub:team.length+' items',g:'exec',stack:true,tap:function(){select(gById.exec.node)}});
-      team.forEach(function(n){tj.kids.push(node(n,'AI executive team',null))});c.kids.push(tj)}}
-  else{agents.forEach(function(n){var x=node(n,'Reports to you',dash(n));root.kids.push(x);if(n===mgr&&helpers.length){x.stack=true;helpers.forEach(function(h){x.kids.push(node(h,'Managed and rated by the Manager',null))})}});
-    if(!mgr&&helpers.length){var h2=T({key:'helpers',name:'Helpers',sub:helpers.length+' helpers',g:'help',stack:true,tap:function(){if(gById.help)select(gById.help.node)}});helpers.forEach(function(h){h2.kids.push(node(h,'Helpers',null))});root.kids.push(h2)}
-    if(team.length){var t2=T({key:'team',name:'Team meetings and checks',sub:team.length+' items',g:'exec',stack:true,tap:function(){if(gById.exec)select(gById.exec.node)}});team.forEach(function(n){t2.kids.push(node(n,'AI team',null))});root.kids.push(t2)}}
-  var ch=T({key:'channels',name:'Assistants in your channels',sub:'One assistant per channel',tap:function(){select(null);sheet.classList.add('open')}});
-  GROUPS.filter(function(g){return g.id!=='exec'&&g.id!=='help'}).forEach(function(g){
-    var kids=N.filter(function(n){return n.g===g.id}),owner='Assistant, '+(DUET[g.id]||g.name)+' channel',gf=kids.filter(function(n){return n.flag}).length;
-    if(g.node)ORGINFO[g.node.id]={owner:owner,dash:GDASH[g.id]||null};
-    var gn=T({key:g.node?g.node.id:'grp:'+g.id,n:g.node||null,name:g.name,sub:kids.filter(function(k){return k.k!=='task'&&k.k!=='agent'}).length+' projects and tools',g:g.id,flag:gf>0,stack:true,tap:function(){if(g.node)select(g.node)}});
-    kids.filter(function(n){return !placed[n.id]}).forEach(function(n){gn.kids.push(node(n,owner,GDASH[g.id]||null))});ch.kids.push(gn)});
-  root.kids.push(ch);
+  // Buyer map: one box per area of the buyer's team, with its people, agents, tools and tasks under it.
+  GROUPS.forEach(function(g){var kids=N.filter(function(n){return n.g===g.id}),gf=kids.filter(function(n){return n.flag}).length;
+    if(g.node)ORGINFO[g.node.id]={owner:'Reports to '+OWNER,dash:null};
+    var gn=T({key:g.node?g.node.id:'grp:'+g.id,n:g.node||null,name:g.name,sub:kids.length+(kids.length===1?' item':' items'),g:g.id,flag:gf>0,stack:true,tap:function(){if(g.node)select(g.node)}});
+    kids.forEach(function(n){gn.kids.push(node(n,'Area: '+g.name,null))});root.kids.push(gn)});
+  var ch={kids:[]};
   if(!pure&&OP.firstFold){OP.firstFold=false;ch.kids.forEach(function(gn){if(gn.kids.length)OP.col[gn.key]=1});Object.keys(OP.byKey).forEach(function(k){var x=OP.byKey[k];if(!x.root&&x.key!=='channels'&&!(ceo&&x.key===ceo.id)&&x.kids.length>4)OP.col[k]=1})}
   (function par(n){n.kids.forEach(function(k){k.parent=n;par(k)})})(root);
   OP.counts={};(function stt(n){n.st=oState(n.n);n.kids.forEach(stt);OP.counts[n.st]=(OP.counts[n.st]||0)+(n.root?0:1);
@@ -1337,7 +1326,7 @@ function bkRender(o,t){BK.full=true;var A=bkArea();BK.full=false;if(!A||A.W<50)r
   var L=bkLay(t),first=!BK.tree;BK.tree=t;BK.list=L.list;BK.links=L.links;BK.ytop=A.y-22;
   BK.vs=1;BK.hs=1;bkPlace(0);var b0=bkBox(),bw0=b0.x1-b0.x0,bh0=Math.max(1,b0.y1-b0.y0);BK.vs=Math.max(1,Math.min(1.9,(A.h/A.w)*(bw0/bh0)*0.9));BK.hs=Math.max(1,Math.min(1.7,(A.w/A.h)*(bh0*BK.vs/bw0)*0.86));
   bkFitCalc();if(first||!org.touched){var h=BK.home;BK.tx=h.tx;BK.ty=h.ty;BK.tz=h.tz;BK.zoom=1;BK.T=null}
-  BK.cv.setAttribute('aria-label','Org chart in 3D: '+OWNER+' at the top, the CEO and your channels below, then executives and areas, with '+L.list.filter(function(n){return !n.kids.length}).length+' tasks and helpers hanging under their owners. The same boxes are in the flat chart and the list view.');
+  BK.cv.setAttribute('aria-label','Org chart in 3D: '+OWNER+' at the top, then each area of your team, with '+L.list.filter(function(n){return !n.kids.length}).length+' people, agents, tools and tasks under their areas. The same boxes are in the flat chart and the list view.');
   if(!BK.seen){BK.seen=true;if(!reduce)BK.grow0=performance.now()}
   orgToolsSync();if(BK.raf){cancelAnimationFrame(BK.raf);BK.raf=0}bkFrame(performance.now())}
 // every box has a door into a chat: its area's saved chat where there is one, and always a new chat that opens already about that box.
