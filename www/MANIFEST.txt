@@ -4,11 +4,15 @@ _t/brain-map.html
 assets/400Regular.woff
 assets/700Bold.woff
 assets/Inter-LICENSE.txt
+assets/brain-cover-v2.webp
 assets/brain-cover.webp
+assets/brain-v2.mp4
 assets/brain.mp4
 assets/brain.vtt
 assets/crystal.webp
+assets/fireroom-cover-v2.webp
 assets/fireroom-cover.webp
+assets/fireroom-v2.mp4
 assets/fireroom.mp4
 assets/fireroom.vtt
 assets/horizon.webp
