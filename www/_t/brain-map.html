@@ -3,7 +3,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Brain demo</title>
+<title>Your Brain map | NWZ Labs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A mind map of everything running in one person's AI set-up, shown either as a flat radial tree of coloured branches or as a spinning 3D network. Areas fan out into their projects, helpers and scheduled tasks; task status is read live. Tap a topic or zoom near it to glide in, tap a dot for details, or show only what needs a decision. Also called a brain map, radial tree, network graph or status map.">
 <style>
@@ -388,7 +388,7 @@ body.orgmode .otools{right:10px}
   </div>
   <div class="liveline"><span id="livetxt" aria-live="polite">Showing the morning snapshot.</span> <button id="liveref" class="chip" hidden>Refresh tasks</button></div>
   <div class="canvas-box" id="box">
-    <canvas id="c" aria-label="Mind map of your Claude areas, projects, helpers and scheduled tasks. A list version is below."></canvas>
+    <canvas id="c" aria-label="Mind map of your AI areas, projects, helpers and tasks. A list version is below."></canvas>
     <div class="org" id="org" role="region" aria-label="Org map: who owns what and who reports to whom. Drag to turn it in 3D, pinch or use plus and minus to zoom, tap a box for details."><div class="ohint">Tap a cube to open it, then pinch in to go deeper or out to step back · drag sideways to turn · double-tap for it all</div></div>
     <div class="glass topbar">
       <div class="seg" role="group" aria-label="View"><button id="m-org" aria-pressed="true">Organisation</button><button id="m-3d" aria-pressed="false" aria-label="Mind map in 3D">Mind map</button><button id="m-list" type="button">List</button><button id="m-tree" aria-pressed="false" hidden></button></div>
@@ -1374,8 +1374,6 @@ function renderPanel(){
     p.appendChild(goNew('Give me a status of my whole AI set-up: what ran, what failed and what needs a decision from me.','New chat about my set-up ›'));
     if(/^https:\/\/www\.icloud\.com\/shortcuts\//.test(CALLSC)){var sc=el('a','gochat','Add the one-hold call shortcut ›');sc.href=CALLSC;sc.target='_blank';sc.rel='noopener';sc.addEventListener('click',haptic);p.appendChild(sc);p.appendChild(el('div','kind','iPhone: this adds a shortcut that starts a voice call. Then choose it under Settings, Action Button.'))}
     if(D.about){p.appendChild(el('div','kind','About this organisation'));p.appendChild(el('p',null,D.about))}
-    p.appendChild(el('div','kind','About this organisation'));
-    p.appendChild(el('p',null,'An AI organisation run from one chat app. The owner sits at the top and decides the big items. AI executives plan and review, a Manager hands jobs to cheaper helper agents, and one job board tracks who owns what. Documents live in filing rooms: each is kept as the original plus a word-for-word text copy, listed in an index. To find something, the assistant checks the index first and reads the whole copy before using it. New files are copied each night to a second store as a backup.'));
     if(live.extra.length){p.appendChild(el('div','kind',(D.sample?'Your scheduled tasks (':'New tasks not on the map yet (')+live.extra.length+')'));var ul=el('div');live.extra.forEach(function(t){ul.appendChild(el('p',null,t))});p.appendChild(ul)}
     syncTalk();return;
   }
