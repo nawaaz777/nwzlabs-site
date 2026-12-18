@@ -13,12 +13,14 @@ assets/fireroom.mp4
 assets/fireroom.vtt
 assets/horizon.webp
 assets/journal.webp
+brain-agreement.html
 brain.html
 brain.js
 cape.webp
 checkout.js
 common.js
 contact.html
+fireroom-agreement.html
 index.html
 legal.html
 nwz.css
@@ -26,5 +28,6 @@ phone.js
 privacy.html
 refunds.html
 sample.js
+signup.html
 sun.svg
 terms.html

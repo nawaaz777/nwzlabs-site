@@ -110,6 +110,19 @@ export default {
       }
     }
     if (p === '/waitlist') return Response.redirect(new URL((tok ? '/' + tok : '') + '/brain', u).toString(), 303);
+    if (p === '/accept') {
+      const base = tok ? '/' + tok : '';
+      if (req.method !== 'POST') return Response.redirect(new URL(base + '/signup', u).toString(), 303);
+      let f = null; try { f = await req.formData(); } catch (e) {}
+      const g = k => f ? String(f.get(k) || '') : '';
+      const product = g('product'), name = g('name').trim().replace(/\s+/g, ' ').slice(0, 120), agree = g('agree') === 'yes', trap = g('website');
+      const PR = { fireroom: ['Fireroom client agreement', 'sign up for Fireroom'], brain: ['Brain client agreement', 'sign up for Brain at the launch price'] };
+      if (trap || !PR[product] || !agree || name.length < 2) return Response.redirect(new URL(base + '/signup?p=' + (PR[product] ? product : 'fireroom') + '#missing', u).toString(), 303);
+      const ver = 'version 1, 18 December 2026', at = new Date().toISOString(), ref = crypto.randomUUID().slice(0, 8).toUpperCase();
+      await env.SITE.put((tok ? 'pvacc/' : 'acc/') + at + '-' + ref, JSON.stringify({ product, agreement: PR[product][0], version: ver, name, at, ref }));
+      const msg = 'Hi Nawaaz, I\'d like to ' + PR[product][1] + '. I have read and accept the ' + PR[product][0] + ' (' + ver + '). Name: ' + name + '. Reference: ' + ref + '.';
+      return Response.redirect('https://wa.me/27764620412?text=' + encodeURIComponent(msg), 303);
+    }
     if (p.startsWith('/m/')) {
       const t = p.slice(3);
       const mh = { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'cache-control': 'private, max-age=300', 'x-content-type-options': 'nosniff' };
