@@ -373,4 +373,4 @@ html:not(.js) .scroll,html:not(.js) .watch,html:not(.js) .intro .btn,html:not(.j
 .intro p.from a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .prices p.charged{margin-top:0;font-size:.95rem}
 .prices p.charged:empty{display:none}
-@media (max-width:760px) and (orientation:portrait), (max-width:640px){.intro p.from{font-size:1rem;margin-top:10px}}
+@media (max-width:760px) and (orientation:portrait), (max-width:640px){.intro p.from{font-size:1rem;margin-top:10px}.fire .scroll{display:none}}
