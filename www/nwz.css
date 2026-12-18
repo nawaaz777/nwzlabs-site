@@ -374,3 +374,4 @@ html:not(.js) .scroll,html:not(.js) .watch,html:not(.js) .intro .btn,html:not(.j
 .prices p.charged{margin-top:0;font-size:.95rem}
 .prices p.charged:empty{display:none}
 @media (max-width:760px) and (orientation:portrait), (max-width:640px){.intro p.from{font-size:1rem;margin-top:10px}.fire .scroll{display:none}}
+.paper p.lead{font-size:1.15rem;line-height:1.5;margin:14px 0 18px}
