@@ -27,6 +27,7 @@ contact.html
 fireroom-agreement.html
 index.html
 legal.html
+micro.js
 nwz.css
 phone.js
 privacy.html
