@@ -1,4 +1,7 @@
-// NWZ Labs site worker v11 (22 Dec 2026): forms are saved, then emailed to info@nwzgroup.com. Built from the live v10 worker.
+// NWZ Labs site worker v11.1 (24 Dec 2026): a share picture on every page, a full page list for Google (sitemap.xml), plain http goes to
+// https, and an address ending in a slash goes to the same address without it. Built from the live v11 worker; nothing else is changed,
+// and no page or file already in KV is changed. To undo: put back the earlier worker version (v11, deployed 22 Dec 2026).
+// v11 (22 Dec 2026): forms are saved, then emailed to info@nwzgroup.com. Built from the live v10 worker.
 // Older pages (unprefixed KV keys) are untouched and stay as the rollback copy; robots.txt and sitemap.xml fall back to them.
 // Prices: Fireroom base R10,000 / R3,700 and Brain US$19 / US$29, shown in the visitor's currency (from request.cf.country).
 // If PREVIEW_TOKEN is set: pages only under /<token>/, noindex, ?cc=XX overrides the country, and /<token>/__import?sha=<commit>
@@ -74,10 +77,31 @@ async function prices(country, env, ctx) {
 }
 
 const TYPES = { html:'text/html; charset=utf-8', css:'text/css; charset=utf-8', js:'text/javascript; charset=utf-8', svg:'image/svg+xml',
-  webp:'image/webp', mp4:'video/mp4', vtt:'text/vtt; charset=utf-8', woff:'font/woff', txt:'text/plain; charset=utf-8', xml:'application/xml; charset=utf-8' };
+  webp:'image/webp', jpg:'image/jpeg', png:'image/png', mp4:'video/mp4', vtt:'text/vtt; charset=utf-8', woff:'font/woff', txt:'text/plain; charset=utf-8', xml:'application/xml; charset=utf-8' };
 const KEYS = ['B1N','B2N','B1','B2','SN','MN','S','MO','FXN'];
 const expand = (s, p) => { for (const k of KEYS) s = s.replaceAll('{{' + k + '}}', p[k]); return s; };
 const ALIAS = { '': 'index.html', 'index': 'index.html' };
+
+/* ---- Share picture and page list (24 Dec 2026) ----
+   Every page gets the share picture tags below as it is served, unless the page already names its own picture (og:image).
+   assets/share.jpg and sitemap.xml are kept in KV under env.VER like every other file. If one is missing there, it is copied once from
+   github.com/nawaaz777/nwzlabs-site at the fixed commit SEED_SHA (folder www/), the same source the import step uses.
+   The older sitemap.xml (unprefixed KV key) is untouched and stays as the fallback. */
+const SHARE = '<meta property="og:image" content="https://nwzlabs.com/assets/share.jpg"><meta property="og:image:type" content="image/jpeg">'
+  + '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NWZ Labs">'
+  + '<meta name="twitter:card" content="summary_large_image">';
+const SEED_SHA = '4bc28052477627c9ebde2fa75f337f1c76761ebd';
+const SEED = ['assets/share.jpg', 'sitemap.xml'];
+async function seed(env, ctx, n) {
+  try {
+    const r = await fetch(`https://raw.githubusercontent.com/nawaaz777/nwzlabs-site/${SEED_SHA}/www/${n}`);
+    if (!r.ok) return null;
+    const b = await r.arrayBuffer();
+    if (!b.byteLength) return null;
+    ctx.waitUntil(env.SITE.put(env.VER + n, b).catch(() => {}));
+    return b;
+  } catch (e) { return null; }
+}
 
 async function importFiles(env, sha) {
   const base = `https://raw.githubusercontent.com/nawaaz777/nwzlabs-site/${sha}/www/`;
@@ -173,7 +197,11 @@ export default {
   async scheduled(ev, env, ctx) { ctx.waitUntil(retry(env)); },
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
+    const read = req.method === 'GET' || req.method === 'HEAD';
+    const plain = u.protocol === 'http:' && /(^|\.)nwzlabs\.com$/.test(u.hostname);
+    if (plain) u.protocol = 'https:';
     if (u.hostname.startsWith('www.')) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
+    if (plain) return Response.redirect(u.toString(), read ? 301 : 308);
     let p = u.pathname;
     const tok = env.PREVIEW_TOKEN || '';
     if (tok) {
@@ -184,6 +212,10 @@ export default {
         if (!/^[0-9a-f]{40}$/.test(sha)) return new Response('bad sha', { status: 400 });
         return new Response(await importFiles(env, sha), { headers: { 'content-type': 'text/plain' } });
       }
+    }
+    if (read && p.length > 1 && p.endsWith('/')) {
+      const t = new URL(u); t.pathname = (tok ? '/' + tok : '') + (p.replace(/\/+$/, '') || '/');
+      return Response.redirect(t.toString(), 301);
     }
     if (p === '/waitlist') return Response.redirect(new URL((tok ? '/' + tok : '') + '/brain', u).toString(), 303);
     if ((p === '/signup' || p === '/signup.html') && u.searchParams.get('p') === 'fireroom') return Response.redirect(new URL((tok ? '/' + tok : '') + '/sample', u).toString(), 302);
@@ -214,6 +246,7 @@ export default {
     let status = 200, data = null;
     if (ok) {
       data = ext === 'html' ? await env.SITE.get(env.VER + n) : await env.SITE.get(env.VER + n, 'arrayBuffer');
+      if (data === null && SEED.includes(n)) data = await seed(env, ctx, n);
       if (data === null && (n === 'robots.txt' || n === 'sitemap.xml')) data = await env.SITE.get(n);
     }
     if (data === null) { status = 404; n = 'index.html'; data = await env.SITE.get(env.VER + n); if (data === null) return new Response('Not found', { status, headers: h }); }
@@ -224,7 +257,8 @@ export default {
       let country = (req.cf && req.cf.country) || '';
       const cc = u.searchParams.get('cc');
       if (tok && cc && /^[A-Z]{2}$/.test(cc)) country = cc;
-      const body = expand(data, Object.assign(await prices(country, env, ctx), await brainPrices(country, env, ctx)));
+      let body = expand(data, Object.assign(await prices(country, env, ctx), await brainPrices(country, env, ctx)));
+      if (status === 200 && !body.includes('og:image')) body = body.replace('</head>', () => SHARE + '</head>');
       return new Response(body, { status, headers: h });
     }
     h['cache-control'] = tok ? 'no-store' : 'public, max-age=86400';
