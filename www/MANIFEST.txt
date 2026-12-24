@@ -17,6 +17,7 @@ assets/fireroom.mp4
 assets/fireroom.vtt
 assets/horizon.webp
 assets/journal.webp
+assets/share.jpg
 brain-agreement.html
 brain.html
 brain.js
@@ -34,5 +35,6 @@ privacy.html
 refunds.html
 sample.js
 signup.html
+sitemap.xml
 sun.svg
 terms.html
