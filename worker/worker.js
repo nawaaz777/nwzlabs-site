@@ -1,4 +1,4 @@
-// NWZ Labs site worker v9 (18 Dec 2026): serves the cobalt launch-bundle site from KV keys under env.VER (e.g. "v9/").
+// NWZ Labs site worker v11 (22 Dec 2026): forms are saved, then emailed to info@nwzgroup.com. Built from the live v10 worker.
 // Older pages (unprefixed KV keys) are untouched and stay as the rollback copy; robots.txt and sitemap.xml fall back to them.
 // Prices: Fireroom base R10,000 / R3,700 and Brain US$19 / US$29, shown in the visitor's currency (from request.cf.country).
 // If PREVIEW_TOKEN is set: pages only under /<token>/, noindex, ?cc=XX overrides the country, and /<token>/__import?sha=<commit>
@@ -94,7 +94,83 @@ async function importFiles(env, sha) {
   return done.join('\n');
 }
 
+/* ---- Forms: sign-up, sample request, waitlist (22 Dec 2026) ----
+   Each form is saved in KV first, then emailed to our inbox. If the email fails, the 15-minute check sends it later. */
+const PRODUCTS = {
+  'brain': { kind: 'sign-up', label: 'Brain', agreement: 'Brain client agreement', version: 'version 1.1, 22 December 2026' },
+  'fireroom-sample': { kind: 'sample request', label: 'Fireroom sample' },
+  'ultimate-waitlist': { kind: 'waitlist', label: 'Ultimate Brain waitlist' }
+};
+const FORM_PAGE = { 'brain': 'signup', 'fireroom-sample': 'sample', 'ultimate-waitlist': 'ultimate-waitlist' };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const when = d => isNaN(d) || d.getTime() < 1e12 ? 'the date of your confirmation' : new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Africa/Johannesburg' }).format(d) + ' (South African time)';
+async function page(env, name, vals, status) {
+  let t = await env.SITE.get(env.VER + '_t/' + name + '.html');
+  if (t === null) t = '<!doctype html><title>NWZ Labs</title><p>Something went wrong. Please email info@nwzgroup.com.</p>';
+  t = t.replace(/\[\[([A-Z]+)\]\]/g, (m, k) => k in vals ? esc(vals[k]) : '');
+  return new Response(t, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff' } });
+}
+function mailText(r) {
+  const p = PRODUCTS[r.product];
+  const lines = [(r.test ? 'TEST. ' : '') + 'New ' + p.kind + ' from the website.', '', 'Product: ' + p.label, 'Name: ' + r.name, 'Business: ' + r.business, 'Email: ' + r.email, 'Reference: ' + r.ref, 'Received: ' + when(new Date(r.at))];
+  if (p.agreement) lines.push('Agreement accepted: ' + r.agreement + ', ' + r.version, '', 'The buyer was shown the Brain questions and asked to email their answers with this reference.', 'Next: confirm the price and send payment details. The map is due within 48 hours after both the first payment and the answers are in.');
+  if (r.product === 'fireroom-sample') lines.push('', 'Next: send the sample, and tell them when Fireroom opens. This is not an order.');
+  if (r.product === 'ultimate-waitlist') lines.push('', 'Next: nothing now. Email them when Ultimate Brain opens.');
+  lines.push('', 'Reply to this email and it goes to ' + r.email + '.');
+  return lines.join('\n');
+}
+async function mail(env, r) {
+  const p = PRODUCTS[r.product];
+  await env.EMAIL.send({
+    from: { email: 'signups@nwzlabs.com', name: 'NWZ Labs website' }, to: 'info@nwzgroup.com', replyTo: r.email,
+    subject: (r.test ? 'TEST ' : '') + 'New ' + p.label + (p.kind === 'sign-up' ? ' sign-up' : p.kind === 'sample request' ? ' request' : ' entry') + ': ' + r.business + ' (' + r.ref + ')', text: mailText(r)
+  });
+}
+async function forms(p, req, env, u, tok) {
+  const base = tok ? '/' + tok : '', go = (path, s) => Response.redirect(new URL(base + path, u).toString(), s || 303);
+  if (req.method !== 'POST') return go('/signup', 302);
+  const origin = req.headers.get('origin');
+  if (origin && origin !== 'null' && origin !== u.origin) return new Response('Not allowed', { status: 403 });
+  let f = null; try { f = await req.formData(); } catch (e) {}
+  const g = (k, n) => f ? String(f.get(k) || '').replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
+  const product = g('product', 40), name = g('name', 120), business = g('business', 120), email = g('email', 160), agree = g('agree', 5) === 'yes';
+  const P = Object.hasOwn(PRODUCTS, product) ? PRODUCTS[product] : null;
+  if (!P || (p === '/request') === !!P.agreement) return go('/signup');
+  const fine = name.length > 1 && business.length > 1 && /^[^@\s<>",;]+@[^@\s<>",;]+\.[^@\s<>",;.]{2,}$/.test(email) && (!P.agreement || agree) && !g('leave_empty', 10);
+  if (!fine) return go('/' + FORM_PAGE[product] + '#missing');
+  if (p === '/review') return await page(env, 'review', { NAME: name, BUSINESS: business, EMAIL: email }, 200);
+  if (env.LIMIT) { try { const l = await env.LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || 'none' }); if (!l.success) return await problem(env, P, name, business, email); } catch (e) {} }
+  const r = { product, name, business, email, at: new Date().toISOString(), ref: crypto.randomUUID().slice(0, 8).toUpperCase() };
+  if (P.agreement) { r.agreement = P.agreement; r.version = P.version; }
+  if (tok) r.test = true;
+  const id = r.at + '-' + r.ref, pre = tok ? 'pv' : '';
+  let saved = false, sent = false;
+  try { await env.SITE.put(pre + 'form/' + id, JSON.stringify(r)); saved = true; } catch (e) { console.log('form save failed', r.ref, e.message); }
+  try { await mail(env, r); sent = true; } catch (e) { console.log('form mail failed', r.ref, e.code || '', e.message); }
+  if (sent && saved) { try { await env.SITE.put(pre + 'mailed/' + id, new Date().toISOString()); } catch (e) {} }
+  if (!saved && !sent) return await problem(env, P, name, business, email);
+  return go('/received?p=' + product + '&r=' + r.ref + '&t=' + Date.parse(r.at));
+}
+function problem(env, P, name, business, email) {
+  return page(env, 'problem', { MS: encodeURIComponent(P.label + ' ' + P.kind), MB: encodeURIComponent('Product: ' + P.label + '\nName: ' + name + '\nBusiness: ' + business + '\nEmail: ' + email + (P.agreement ? '\n\nI have read and accept the ' + P.agreement + ' (' + P.version + ').' : '')) }, 503);
+}
+async function names(env, prefix) {
+  const out = []; let cursor;
+  do { const l = await env.SITE.list({ prefix, cursor }); for (const k of l.keys) out.push(k.name.slice(prefix.length)); cursor = l.list_complete ? null : l.cursor; } while (cursor);
+  return out;
+}
+async function retry(env) {
+  const pv = env.PREVIEW_TOKEN ? 'pv' : '', a = await names(env, pv + 'form/'), done = new Set(await names(env, pv + 'mailed/')), out = { forms: a.length, sent: [], failed: [] };
+  for (const id of a) {
+    if (done.has(id) || Date.now() - Date.parse(id.slice(0, 24)) < (pv ? 0 : 5 * 60e3)) continue;
+    const r = JSON.parse(await env.SITE.get(pv + 'form/' + id) || 'null'); if (!r || !Object.hasOwn(PRODUCTS, r.product)) continue;
+    try { await mail(env, r); await env.SITE.put(pv + 'mailed/' + id, new Date().toISOString()); out.sent.push(r.ref); } catch (e) { console.log('retry failed', r.ref, e.code || '', e.message); out.failed.push(r.ref + ' ' + (e.code || e.message)); }
+  }
+  return out;
+}
+
 export default {
+  async scheduled(ev, env, ctx) { ctx.waitUntil(retry(env)); },
   async fetch(req, env, ctx) {
     const u = new URL(req.url);
     if (u.hostname.startsWith('www.')) { u.hostname = u.hostname.slice(4); return Response.redirect(u.toString(), 301); }
@@ -110,19 +186,14 @@ export default {
       }
     }
     if (p === '/waitlist') return Response.redirect(new URL((tok ? '/' + tok : '') + '/brain', u).toString(), 303);
-    if (p === '/accept') {
-      const base = tok ? '/' + tok : '';
-      if (req.method !== 'POST') return Response.redirect(new URL(base + '/signup', u).toString(), 303);
-      let f = null; try { f = await req.formData(); } catch (e) {}
-      const g = k => f ? String(f.get(k) || '') : '';
-      const product = g('product'), name = g('name').trim().replace(/\s+/g, ' ').slice(0, 120), agree = g('agree') === 'yes', trap = g('website');
-      const PR = { fireroom: ['Fireroom client agreement', 'sign up for Fireroom'], brain: ['Brain client agreement', 'sign up for Brain at the launch price'] };
-      if (trap || !PR[product] || !agree || name.length < 2) return Response.redirect(new URL(base + '/signup?p=' + (PR[product] ? product : 'fireroom') + '#missing', u).toString(), 303);
-      const ver = 'version 1, 18 December 2026', at = new Date().toISOString(), ref = crypto.randomUUID().slice(0, 8).toUpperCase();
-      await env.SITE.put((tok ? 'pvacc/' : 'acc/') + at + '-' + ref, JSON.stringify({ product, agreement: PR[product][0], version: ver, name, at, ref }));
-      const msg = 'Hi Nawaaz, I\'d like to ' + PR[product][1] + '. I have read and accept the ' + PR[product][0] + ' (' + ver + '). Name: ' + name + '. Reference: ' + ref + '.';
-      return Response.redirect('https://wa.me/27764620412?text=' + encodeURIComponent(msg), 303);
+    if ((p === '/signup' || p === '/signup.html') && u.searchParams.get('p') === 'fireroom') return Response.redirect(new URL((tok ? '/' + tok : '') + '/sample', u).toString(), 302);
+    if (p === '/review' || p === '/accept' || p === '/request') return await forms(p, req, env, u, tok);
+    if (p === '/received') {
+      const k = u.searchParams.get('p') || '', ref = (u.searchParams.get('r') || '').toUpperCase(), w = new Date(+(u.searchParams.get('t') || 0));
+      if (Object.hasOwn(PRODUCTS, k) && /^[A-F0-9]{8}$/.test(ref)) return await page(env, 'done-' + k, { REF: ref, WHEN: when(w) }, 200);
+      return Response.redirect(new URL((tok ? '/' + tok : '') + '/', u).toString(), 302);
     }
+    if (tok && p === '/__retry') return new Response(JSON.stringify(await retry(env)), { headers: { 'content-type': 'application/json' } });
     if (p.startsWith('/m/')) {
       const t = p.slice(3);
       const mh = { 'content-type': 'text/html; charset=utf-8', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'cache-control': 'private, max-age=300', 'x-content-type-options': 'nosniff' };
